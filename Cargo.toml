@@ -1,0 +1,26 @@
+[package]
+name = "bank-tools"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[lints.rust]
+# Запрет на неиспользуемый код и предупреждения компилятора
+unused_variables = "deny"
+unused_imports = "deny"
+unused_must_use = "deny"
+dead_code = "deny"
+#missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+# Запрет на panic/unwrap/expect в коде
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "warn"
+
+# Полезные линтинги для чистоты и читаемости
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
