@@ -6,3 +6,4 @@ mod model;
 mod text_format;
 
 pub use error::AppError;
+pub use model::{Transaction, TransactionKind};

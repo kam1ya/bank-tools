@@ -14,6 +14,8 @@ pub enum AppError {
         /// Human-readable description of the error.
         message: String,
     },
+    /// An invalid or unknown transaction kind string was provided.
+    InvalidKind(String),
 }
 
 impl fmt::Display for AppError {
@@ -24,6 +26,7 @@ impl fmt::Display for AppError {
             Self::Parse { line, message } => {
                 write!(f, "Parse error on line {line}: {message}")
             }
+            Self::InvalidKind(kind) => write!(f, "Invalid transaction kind: {kind}"),
         }
     }
 }
