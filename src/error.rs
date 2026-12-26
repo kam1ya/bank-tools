@@ -19,7 +19,7 @@ pub enum AppError {
 }
 
 impl fmt::Display for AppError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Io(err) => write!(f, "I/O error: {err}"),
             Self::UnknownFormat(fmt) => write!(f, "Unknown format: {fmt}"),

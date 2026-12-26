@@ -15,9 +15,9 @@ pub enum Format {
 impl fmt::Display for Format {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
-            Format::Csv => "csv",
-            Format::Text => "text",
-            Format::Bin => "bin",
+            Self::Csv => "csv",
+            Self::Text => "text",
+            Self::Bin => "bin",
         };
         write!(f, "{s}")
     }
@@ -28,9 +28,9 @@ impl str::FromStr for Format {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s.trim().to_ascii_lowercase().as_str() {
-            "csv" => Ok(Format::Csv),
-            "text" => Ok(Format::Text),
-            "bin" => Ok(Format::Bin),
+            "csv" => Ok(Self::Csv),
+            "text" => Ok(Self::Text),
+            "bin" => Ok(Self::Bin),
             other => Err(AppError::UnknownFormat(other.to_owned())),
         }
     }
