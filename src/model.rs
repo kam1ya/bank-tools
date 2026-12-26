@@ -17,7 +17,7 @@ impl fmt::Display for TransactionKind {
             Self::Income => "income",
             Self::Expense => "expense",
         };
-        write!(f, "{}", s)
+        write!(f, "{s}")
     }
 }
 
