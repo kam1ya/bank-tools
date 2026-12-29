@@ -46,12 +46,7 @@ pub(super) fn parse_transaction(
     let mut fields = line.split(delimiter);
 
     let date = next_field(&mut fields, "date", line_num)?.trim();
-    if date.is_empty() {
-        return Err(AppError::Parse {
-            line: line_num,
-            message: "date field must not be empty".to_owned(),
-        });
-    }
+    validate_date(date, line_num)?;
 
     let category = next_field(&mut fields, "category", line_num)?.trim();
     if category.is_empty() {
@@ -117,4 +112,36 @@ fn next_field<'a>(
         line: line_num,
         message: format!("missing field: {name}"),
     })
+}
+
+fn validate_date(date: &str, line_num: usize) -> Result<(), AppError> {
+    let bytes = date.as_bytes();
+    if bytes.len() != 10 || bytes[4] != b'-' || bytes[7] != b'-' {
+        return Err(AppError::Parse {
+            line: line_num,
+            message: format!("invalid date '{date}': expected YYYY-MM-DD"),
+        });
+    }
+
+    let year = date[0..4].parse::<u16>().map_err(|_| AppError::Parse {
+        line: line_num,
+        message: format!("invalid year in date '{date}'"),
+    })?;
+    let month = date[5..7].parse::<u8>().map_err(|_| AppError::Parse {
+        line: line_num,
+        message: format!("invalid month in date '{date}'"),
+    })?;
+    let day = date[8..10].parse::<u8>().map_err(|_| AppError::Parse {
+        line: line_num,
+        message: format!("invalid day in date '{date}'"),
+    })?;
+
+    if year == 0 || !(1..=12).contains(&month) || !(1..=31).contains(&day) {
+        return Err(AppError::Parse {
+            line: line_num,
+            message: format!("date out of range: '{date}'"),
+        });
+    }
+
+    Ok(())
 }
