@@ -1,0 +1,9 @@
+date,category,kind,amount
+2026-04-01,salary,income,120000
+2026-04-02,rent,expense,40000
+2026-04-03,groceries,expense,8500
+2026-04-05,freelance,income,35000
+2026-04-07,transport,expense,2400
+2026-04-10,utilities,expense,6200
+2026-04-12,coffee,expense,450
+2026-04-15,cashback,income,1500
