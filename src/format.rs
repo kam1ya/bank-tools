@@ -1,3 +1,4 @@
+mod bin;
 mod common;
 mod csv;
 mod text;
