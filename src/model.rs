@@ -1,6 +1,5 @@
 use crate::AppError;
-use std::fmt;
-use std::str::FromStr;
+use std::{fmt, str};
 
 /// Represents the direction of a financial transaction.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,7 +20,7 @@ impl fmt::Display for TransactionKind {
     }
 }
 
-impl FromStr for TransactionKind {
+impl str::FromStr for TransactionKind {
     type Err = AppError;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {

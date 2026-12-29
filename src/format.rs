@@ -1,3 +1,7 @@
+mod common;
+mod csv;
+mod text;
+
 use crate::AppError;
 use std::{fmt, str};
 

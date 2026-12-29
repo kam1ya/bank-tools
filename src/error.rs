@@ -16,6 +16,8 @@ pub enum AppError {
     },
     /// An invalid or unknown transaction kind string was provided.
     InvalidKind(String),
+    /// Invalid or missing CSV header.
+    InvalidHeader(String),
 }
 
 impl fmt::Display for AppError {
@@ -27,6 +29,7 @@ impl fmt::Display for AppError {
                 write!(f, "Parse error on line {line}: {message}")
             }
             Self::InvalidKind(kind) => write!(f, "Invalid transaction kind: {kind}"),
+            Self::InvalidHeader(found) => write!(f, "Invalid CSV header: '{found}'"),
         }
     }
 }
